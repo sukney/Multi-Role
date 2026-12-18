@@ -64,9 +64,9 @@ pub mod platform_user {
         #[column_meta(comment = "锁定到期时间（NULL 表示未锁定）", default_value = "now()", grid_hidden, grid_import = false)]
         pub locked_until: Option<DateTime>,
         #[column_meta(
-            comment = "密码哈希",
+            comment = "密码哈希（Argon2 PHC 字符串，约 97 字符）",
             label = "初始密码",
-            max_length = 50,
+            max_length = 255,
             min_length = 6,
             grid_hidden
         )]

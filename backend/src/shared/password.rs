@@ -69,6 +69,20 @@ mod tests {
         assert!(!verify_password("admin123", "other").expect("校验应成功"));
     }
 
+    /// 回归：`platform_users.password_hash` 的列宽必须容得下 Argon2 PHC 串。
+    /// Argon2id 默认参数生成约 97 字符（$argon2id$v=19$m=19456,t=2,p=1$salt$hash），
+    /// 早期列宽写成 50，导致种子管理员插入时报 value too long for varchar(50)。
+    #[test]
+    fn argon2_phc_fits_password_hash_column() {
+        let hashed = hash_password("admin123").expect("哈希应成功");
+        assert!(
+            hashed.len() <= 255,
+            "Argon2 PHC 长度 {} 超过 password_hash 列宽 255（见 identity::models 的 column_meta）",
+            hashed.len()
+        );
+        assert!(hashed.len() > 50, "若哈希短于 50 字符，说明参数被改过，请重新评估列宽");
+    }
+
     #[test]
     fn empty_hash_never_verifies() {
         assert!(!verify_password("", "").expect("校验应成功"));

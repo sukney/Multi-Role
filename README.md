@@ -4,9 +4,9 @@
 
 中文 · [English](#english)
 
-**在线体验**：<https://cp.pqcloud.top/>　·　**微信**：`xongzi`
+**在线体验**：<https://axboot.pqcloud.top>　·　**微信**：`xongzi`
 
-[![Live Demo](https://img.shields.io/badge/Demo-cp.pqcloud.top-brightgreen)](https://cp.pqcloud.top/)
+[![Live Demo](https://img.shields.io/badge/Demo-axboot.pqcloud.top-brightgreen)](https://axboot.pqcloud.top/)
 ![Rust](https://img.shields.io/badge/Rust-2021-000000?logo=rust&logoColor=white)
 ![Axum](https://img.shields.io/badge/Axum-0.8-1f6feb)
 ![SeaORM](https://img.shields.io/badge/SeaORM-2-0b6e99)
@@ -434,8 +434,8 @@ systemctl enable --now axboot
 ---
 
 ## 在线体验与交流
-
-**示例站点**：<https://cp.pqcloud.top/>
+** 演示站点 **：<https://axboot.pqcloud.top/>
+** 案例站点 **：<https://cp.pqcloud.top/case/>
 
 一个用 AxBoot 搭起来的线上站点，可以直接看真实跑起来的样子（站点内容与本框架无关，仅作运行效果参考）。
 
@@ -562,7 +562,7 @@ For multiple replicas: unique `ID_WORKER_ID` per instance, `CACHE_BACKEND=redis`
 
 ### Live demo & contact
 
-- **Demo site built with AxBoot**: <https://cp.pqcloud.top/> — a real deployment to look at; its content is unrelated to this framework.
+- **Demo site built with AxBoot**: <https://axboot.pqcloud.top/> — a real deployment to look at; its content is unrelated to this framework.
 - **WeChat**: `xongzi` — questions about adoption, extensions or secondary development are welcome, though issues in this repo are easier for others to find later.
 
 ### License
