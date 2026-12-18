@@ -1,0 +1,449 @@
+:root {
+  color-scheme: light;
+  --app-scrollbar-size: 6px;
+  --app-scrollbar-thumb: color-mix(in srgb, var(--el-text-color-secondary) 30%, transparent);
+  --app-scrollbar-thumb-hover: color-mix(in srgb, var(--el-text-color-secondary) 50%, transparent);
+  --bg-page: #f5f7fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f6f8fb;
+  --sidebar-bg: #ffffff;
+  --menu-hover-bg: #f1f5f9;
+  --border-color: #e7ebf1;
+  --text-primary: #1f2937;
+  --text-regular: #4b5563;
+  --text-secondary: #8b95a5;
+  --text-tertiary: #b0b8c4;
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.1);
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f5f7fb;
+  --el-bg-color-overlay: #ffffff;
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-light: #f6f8fb;
+  --el-fill-color-lighter: #fafbfc;
+  --el-text-color-primary: #1f2937;
+  --el-text-color-regular: #4b5563;
+  --el-text-color-secondary: #8b95a5;
+  --el-text-color-placeholder: #aab3c0;
+  --el-border-color: #dfe5ed;
+  --el-border-color-light: #e7ebf1;
+  --el-border-color-lighter: #eef1f5;
+  --el-border-color-extra-light: #f3f5f8;
+  --el-disabled-bg-color: #f5f7fa;
+  --el-disabled-text-color: #b0b8c4;
+  --el-mask-color: rgba(15, 23, 42, 0.45);
+  --el-mask-color-extra-light: rgba(15, 23, 42, 0.28);
+}
+
+html.dark {
+  color-scheme: dark;
+  /* 与 Vben 默认深色主题一致：内容区使用中性背景，卡片通过边框区分。 */
+  --background-deep: 222.34deg 10.43% 12.27%;
+  --brand-50: #17233a;
+  --brand-100: #1e3a5f;
+  --brand-600: #60a5fa;
+  --bg-page: #1c1e23;
+  --bg-surface: #1c1e23;
+  --bg-subtle: #22242a;
+  --sidebar-bg: #141a22;
+  --menu-hover-bg: #222c3a;
+  --border-color: #2a3341;
+  --text-primary: #edf1f7;
+  --text-regular: #b5bfcd;
+  --text-secondary: #7f8b9d;
+  --text-tertiary: #5f6b7c;
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.32);
+  --el-bg-color: #1c1e23;
+  --el-bg-color-page: #1c1e23;
+  --el-bg-color-overlay: #24262b;
+  --el-fill-color-blank: #1c1e23;
+  --el-fill-color-light: #24262b;
+  --el-fill-color-lighter: #202227;
+  --el-text-color-primary: #edf1f7;
+  --el-text-color-regular: #b5bfcd;
+  --el-text-color-secondary: #7f8b9d;
+  --el-text-color-placeholder: #5f6b7c;
+  --el-border-color: #33353b;
+  --el-border-color-light: #2a2c31;
+  --el-border-color-lighter: #25272c;
+  --el-border-color-extra-light: #202227;
+  --el-disabled-bg-color: #202833;
+  --el-disabled-text-color: #5f6b7c;
+  --el-mask-color: rgba(0, 0, 0, 0.62);
+  --el-mask-color-extra-light: rgba(0, 0, 0, 0.42);
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: var(--app-font-size);
+}
+
+.page-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--app-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+.el-card {
+  border-color: var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.el-card__header,
+.el-card__body {
+  border-color: var(--border-color);
+}
+
+.el-table,
+.el-table tr,
+.el-table th.el-table__cell,
+.el-table td.el-table__cell {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.el-table th.el-table__cell {
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.el-table--border .el-table__cell,
+.el-table--border .el-table th.el-table__cell,
+.el-table--border .el-table td.el-table__cell {
+  border-color: var(--border-color);
+}
+
+.el-table__row:hover > td.el-table__cell {
+  background-color: var(--brand-50) !important;
+}
+
+.el-table__empty-text,
+.el-tree,
+.el-select-dropdown,
+.el-dropdown-menu,
+.el-popover,
+.el-dialog,
+.el-drawer,
+.el-message-box {
+  color: var(--text-primary);
+}
+
+.el-select-dropdown__item,
+.el-dropdown-menu__item,
+.el-tree-node__content:hover,
+.el-pagination {
+  color: var(--text-regular);
+}
+
+.el-select-dropdown__item.is-hovering,
+.el-select-dropdown__item:hover,
+.el-dropdown-menu__item:not(.is-disabled):hover,
+.el-tree-node:focus > .el-tree-node__content {
+  background-color: var(--bg-subtle);
+}
+
+.el-select-dropdown__item.is-selected,
+.el-dropdown-menu__item:not(.is-disabled):focus,
+.el-dropdown-menu__item:not(.is-disabled):hover {
+  color: var(--brand-600);
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper,
+.el-input-number__decrease,
+.el-input-number__increase {
+  background-color: var(--bg-surface);
+  box-shadow: 0 0 0 1px var(--border-color) inset;
+}
+
+.el-input__wrapper:hover,
+.el-textarea__inner:hover,
+.el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--text-tertiary) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--brand-600) inset !important;
+}
+
+.el-input__inner,
+.el-textarea__inner {
+  color: var(--text-primary);
+}
+
+.el-input__inner::placeholder,
+.el-textarea__inner::placeholder {
+  color: var(--text-tertiary);
+}
+
+.el-button:not(.el-button--primary):not(.el-button--danger):not(.is-link):not(.is-text) {
+  color: var(--text-regular);
+}
+
+.el-button.is-disabled,
+.el-button.is-disabled:hover,
+.el-button.is-disabled:focus {
+  color: var(--el-disabled-text-color);
+  background-color: var(--el-disabled-bg-color);
+  border-color: var(--el-border-color);
+}
+
+.el-dialog__title,
+.el-drawer__header,
+.el-message-box__title,
+.el-message__content {
+  color: var(--text-primary);
+}
+
+.el-drawer,
+.el-dialog,
+.el-message-box {
+  background: var(--bg-surface);
+}
+
+.el-dialog__body,
+.el-message-box__content {
+  color: var(--text-regular);
+}
+
+.el-message-box__header-btn .el-message-box__close,
+.el-drawer__close-btn,
+.el-dialog__headerbtn {
+  color: var(--text-secondary);
+}
+
+.el-tabs__item {
+  color: var(--text-secondary);
+}
+
+.el-tabs__item.is-active,
+.el-tabs__item:hover {
+  color: var(--brand-600);
+}
+
+.el-tabs__active-bar {
+  background-color: var(--brand-600);
+}
+
+.el-tabs__nav-wrap::after,
+.el-tabs__header,
+.el-tabs__content {
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.el-descriptions__body,
+.el-descriptions__table,
+.el-descriptions__cell,
+.el-descriptions__label {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: var(--text-regular);
+}
+
+.el-descriptions__label {
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.el-empty__description p,
+.el-alert__content,
+.el-result__sub-title {
+  color: var(--text-secondary);
+}
+
+.el-loading-mask {
+  background-color: color-mix(in srgb, var(--bg-surface) 78%, transparent);
+}
+
+.el-popper.is-dark {
+  color: var(--el-bg-color);
+}
+
+.el-popper.is-light {
+  color: var(--el-text-color-primary);
+}
+
+/* 移动端页面与 Element Plus 浮层统一在视口内布局。 */
+@media (max-width: 768px) {
+  .page-card {
+    min-width: 0;
+    border-radius: 8px;
+  }
+
+  .page-card > .el-card__header {
+    padding: 14px 16px;
+  }
+
+  .page-card > .el-card__body {
+    min-width: 0;
+    padding: 14px 16px;
+  }
+
+  .el-overlay-dialog {
+    overflow-y: auto;
+    padding: 12px;
+  }
+
+  .el-dialog:not(.resizable-dialog) {
+    width: calc(100vw - 24px) !important;
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .el-dialog:not(.resizable-dialog) .el-dialog__body {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .el-drawer {
+    width: min(92vw, var(--el-drawer-size, 520px)) !important;
+    max-width: 100vw;
+  }
+
+  .el-drawer__body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-card > .el-card__header,
+  .page-card > .el-card__body {
+    padding: 12px;
+  }
+
+  .card-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .page-card .el-form-item {
+    flex-direction: column;
+  }
+
+  .page-card .el-form-item__label {
+    width: auto !important;
+    justify-content: flex-start;
+    margin-bottom: 6px;
+  }
+
+  .page-card .el-form-item__content,
+  .el-dialog:not(.resizable-dialog) .el-form-item__content {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0 !important;
+  }
+
+  .el-dialog:not(.resizable-dialog) .el-form-item {
+    flex-direction: column;
+  }
+
+  .el-dialog:not(.resizable-dialog) .el-form-item__label {
+    width: auto !important;
+    justify-content: flex-start;
+    margin-bottom: 6px;
+  }
+
+  .el-dialog:not(.resizable-dialog) .el-select,
+  .el-dialog:not(.resizable-dialog) .el-date-editor,
+  .el-dialog:not(.resizable-dialog) .el-input-number {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  .el-dialog:not(.resizable-dialog),
+  .el-dialog:not(.resizable-dialog).is-fullscreen {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-width: 100vw !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .el-dialog:not(.resizable-dialog) .el-dialog__header {
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    flex-shrink: 0;
+  }
+
+  .el-dialog:not(.resizable-dialog) .el-dialog__body {
+    flex: 1;
+    padding: 16px;
+  }
+
+  .el-dialog:not(.resizable-dialog) .el-dialog__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    flex-shrink: 0;
+  }
+
+  .el-dialog:not(.resizable-dialog) .el-dialog__footer .el-button {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  .el-drawer {
+    width: 100vw !important;
+  }
+
+  .el-drawer__header {
+    padding-top: calc(16px + env(safe-area-inset-top));
+  }
+
+  .el-drawer__body {
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .el-drawer .el-descriptions__table {
+    table-layout: fixed;
+  }
+}
+
+/* 原生滚动条与 Element Plus 表格滚动条保持一致；排除表格滚动容器，
+   避免覆盖 el-scrollbar__wrap--hidden-default 隐藏原生滚动条的规则。 */
+@layer base {
+  *:not(.el-scrollbar__wrap) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--app-scrollbar-thumb) transparent;
+  }
+
+  *:not(.el-scrollbar__wrap)::-webkit-scrollbar {
+    width: var(--app-scrollbar-size);
+    height: var(--app-scrollbar-size);
+  }
+
+  *:not(.el-scrollbar__wrap)::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *:not(.el-scrollbar__wrap)::-webkit-scrollbar-thumb {
+    background: var(--app-scrollbar-thumb);
+    border: 0;
+    border-radius: 4px;
+    background-clip: padding-box;
+  }
+
+  *:not(.el-scrollbar__wrap)::-webkit-scrollbar-thumb:hover {
+    background: var(--app-scrollbar-thumb-hover);
+  }
+
+  *:not(.el-scrollbar__wrap)::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}

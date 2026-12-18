@@ -1,0 +1,21 @@
+[Unit]
+Description=AxBoot API service
+After=network-online.target postgresql.service redis.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 二进制与环境变量文件按实际部署路径调整
+WorkingDirectory=/opt/axboot
+EnvironmentFile=/opt/axboot/.env
+ExecStart=/opt/axboot/axboot
+Restart=always
+RestartSec=3
+# 单实例仍建议限制内存，避免异常请求拖垮主机
+MemoryMax=2G
+LimitNOFILE=65535
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

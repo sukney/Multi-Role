@@ -1,0 +1,42 @@
+# ============================================================
+# AxBoot 一键部署（Docker Compose）
+# 镜像由 publish.bat docker / ./publish.sh docker 构建并导出为 axboot-images-<时间戳>.tar
+#
+# 服务器上：
+#   docker load -i axboot-images-<时间戳>.tar
+#   docker compose up -d
+#
+# 环境变量取同目录 api.env（脚本从 backend/.env.example 复制，部署前必须修改）
+# 访问：管理端 http://<服务器>:8080/admin/   API http://<服务器>:3000/api
+#
+# 若文件存储使用本地磁盘（非 S3），请给 api 增加数据目录挂载，
+# 否则重建容器会丢文件：  volumes: ["./data:/app/data"]
+# ============================================================
+
+name: axboot
+
+services:
+  # ---------- Rust API ----------
+  api:
+    image: axboot-api:latest
+    container_name: axboot-api
+    restart: unless-stopped
+    env_file:
+      - ./api.env
+    environment:
+      # 容器内必须监听 0.0.0.0:3000，前端 nginx 的 /api 反代固定指向 api:3000
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "3000"
+      TZ: Asia/Shanghai
+    ports:
+      - "3000:3000"
+
+  # ---------- 管理端（nginx 托管 dist，base=/admin/） ----------
+  web:
+    image: axboot-web:latest
+    container_name: axboot-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"

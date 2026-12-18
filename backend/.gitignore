@@ -1,0 +1,14 @@
+/target
+/data
+/logs
+/tmp
+/backup
+/out
+.env
+.env.local
+.idea
+.vscode
+.git
+*.http
+*.exe
+*.log

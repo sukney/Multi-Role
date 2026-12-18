@@ -1,0 +1,81 @@
+# ============================================================
+# AxBoot 仓库忽略规则（backend + frontend）
+# 原则：只提交源码与样例配置；依赖、构建产物、机密、运行时数据不入库
+# 注意：frontend/.env* 是公开的默认值（标题、命名空间、接口前缀），需要提交
+# ============================================================
+
+# ---- 环境变量与密钥 ----
+backend/.env
+backend/.env.*
+!backend/.env.example
+api.env
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ---- Rust ----
+/target
+backend/target/
+**/*.rs.bk
+**/*.profraw
+
+# ---- 运行时数据与日志 ----
+backend/data/
+backend/logs/
+backend/tmp/
+backend/backup/
+*.log
+*.pid
+
+# ---- 打包产物 ----
+out/
+*.tar.gz
+*.tar
+*.zip
+*.exe
+*.pdb
+
+# ---- Node / 前端 ----
+node_modules/
+dist
+dist-ssr
+dev-dist
+.vite
+.turbo
+.cache
+.temp
+.nitro
+.output
+coverage
+.pnpm-store
+pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---- 测试与报告 ----
+test-results/
+playwright-report/
+.screenshots/
+
+# ---- 编辑器与系统 ----
+.idea
+.vscode
+.trae
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 其他 ----
+*.http
+.git
+.history/
+.agent/
+.agents/
+.claude/
+.codex/
+.omx/

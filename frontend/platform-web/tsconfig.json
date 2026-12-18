@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "../shared/src/internal/tsconfig/web-app.json",
+  "compilerOptions": {
+    "paths": {
+      "@shared/*": [
+        "../shared/src/*"
+      ],
+      "@vben/access": [
+        "../shared/src/packages/effects/access/src/index.ts"
+      ],
+      "@vben/common-ui": [
+        "../shared/src/packages/effects/common-ui/src/index.ts"
+      ],
+      "@vben/common-ui/es/*": [
+        "../shared/src/packages/effects/common-ui/src/components/*"
+      ],
+      "@vben/constants": [
+        "../shared/src/packages/constants/src/index.ts"
+      ],
+      "@vben/hooks": [
+        "../shared/src/packages/effects/hooks/src/index.ts"
+      ],
+      "@vben/icons": [
+        "../shared/src/packages/icons/src/index.ts"
+      ],
+      "@vben/layouts": [
+        "../shared/src/packages/effects/layouts/src/index.ts"
+      ],
+      "@vben/locales": [
+        "../shared/src/packages/locales/src/index.ts"
+      ],
+      "@vben/plugins": [
+        "../shared/src/packages/effects/plugins/src/index.ts"
+      ],
+      "@vben/plugins/*": [
+        "../shared/src/packages/effects/plugins/src/*"
+      ],
+      "@vben/preferences": [
+        "../shared/src/packages/preferences/src/index.ts"
+      ],
+      "@vben/request": [
+        "../shared/src/packages/effects/request/src/index.ts"
+      ],
+      "@vben/stores": [
+        "../shared/src/packages/stores/src/index.ts"
+      ],
+      "@vben/styles": [
+        "../shared/src/packages/styles/src/index.ts"
+      ],
+      "@vben/styles/*": [
+        "../shared/src/packages/styles/src/*"
+      ],
+      "@vben/types": [
+        "../shared/src/packages/types/src/index.ts"
+      ],
+      "@vben/types/*": [
+        "../shared/src/packages/types/*"
+      ],
+      "@vben/utils": [
+        "../shared/src/packages/utils/src/index.ts"
+      ],
+      "@vben-core/composables": [
+        "../shared/src/packages/@core/composables/src/index.ts"
+      ],
+      "@vben-core/design": [
+        "../shared/src/packages/@core/base/design/src/index.ts"
+      ],
+      "@vben-core/form-ui": [
+        "../shared/src/packages/@core/ui-kit/form-ui/src/index.ts"
+      ],
+      "@vben-core/icons": [
+        "../shared/src/packages/@core/base/icons/src/index.ts"
+      ],
+      "@vben-core/layout-ui": [
+        "../shared/src/packages/@core/ui-kit/layout-ui/src/index.ts"
+      ],
+      "@vben-core/menu-ui": [
+        "../shared/src/packages/@core/ui-kit/menu-ui/src/index.ts"
+      ],
+      "@vben-core/popup-ui": [
+        "../shared/src/packages/@core/ui-kit/popup-ui/src/index.ts"
+      ],
+      "@vben-core/preferences": [
+        "../shared/src/packages/@core/preferences/src/index.ts"
+      ],
+      "@vben-core/shadcn-ui": [
+        "../shared/src/packages/@core/ui-kit/shadcn-ui/src/index.ts"
+      ],
+      "@vben-core/tabs-ui": [
+        "../shared/src/packages/@core/ui-kit/tabs-ui/src/index.ts"
+      ],
+      "@vben-core/typings": [
+        "../shared/src/packages/@core/base/typings/src/index.ts"
+      ],
+      "@vben-core/shared/*": [
+        "../shared/src/packages/@core/base/shared/src/*"
+      ],
+      "@vueuse/integrations/useQRCode": [
+        "./node_modules/@vueuse/integrations/dist/useQRCode.d.ts"
+      ],
+      "json-bigint": [
+        "./node_modules/@types/json-bigint/index.d.ts"
+      ],
+      "lodash.clonedeep": [
+        "./node_modules/@types/lodash.clonedeep/index.d.ts"
+      ],
+      "nprogress": [
+        "./node_modules/@types/nprogress/index.d.ts"
+      ],
+      "qs": [
+        "./node_modules/@types/qs/index.d.ts"
+      ],
+      "sortablejs": [
+        "./node_modules/@types/sortablejs/index.d.ts"
+      ],
+      "*": [
+        "../node_modules/*",
+        "../node_modules/@types/*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue",
+    "../shared/src/app/**/*.ts",
+    "../shared/src/app/**/*.vue"
+  ]
+}

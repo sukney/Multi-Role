@@ -1,0 +1,12 @@
+// 平台基础功能 API。
+export * from './identity'
+export * from './organization'
+export * from './authorization'
+export * from './scheduler'
+export * from './settings'
+export * from './file'
+export * from './cache'
+export * from './dictionary'
+export * from './translation'
+export * from './audit'
+export * from './message'

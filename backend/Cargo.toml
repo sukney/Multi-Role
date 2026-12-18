@@ -1,0 +1,90 @@
+[package]
+name = "axboot"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+members = [".", "entity-meta", "api-macro"]
+
+[dependencies]
+# 表格导入导出：CSV 读写、xlsx 模板生成与解析、时区换算
+csv = "1"
+encoding_rs = "0.8"
+calamine = { version = "0.28", default-features = false }
+rust_xlsxwriter = "0.79"
+chrono-tz = "0.10"
+axboot-entity-meta = { path = "entity-meta" }
+axboot_api_macro = { package = "axboot-api-macro", path = "api-macro" }
+
+# 实体元数据自动注册
+inventory = "0.3"
+
+# Web framework
+axum = { version = "0.8", features = ["ws", "multipart"] }
+tower = "0.5"
+tower-http = { version = "0.5", features = ["cors", "compression-br", "decompression-gzip", "catch-panic"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+url = "2"
+percent-encoding = "2"
+quick-xml = { version = "0.38", features = ["serialize", "encoding"] }
+tokio = { version = "1.41", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io"] }
+
+# ORM - sea-orm
+sea-orm = { version = "2", features = ["runtime-tokio-rustls", "sqlx-postgres", "postgres-array", "mock"] }
+sea-orm-migration = "2"
+
+# sqlx (与 sea-orm 2.x 内部使用的 sqlx 版本保持一致; 0.8 起 runtime+tls feature 已拆分)
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "macros", "chrono", "bigdecimal", "uuid"] }
+
+# Redis 分布式缓存（连接失败时业务自动降级到数据库）
+redis = { version = "0.32.5", features = ["tokio-comp", "connection-manager"] }
+
+# Config
+dotenvy = "0.15"
+config = { version = "0.15", features = ["yaml"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+log = "0.4"
+
+# Web utilities
+chrono = { version = "0.4", features = ["serde"] }
+hashbrown = "0.15"
+sha2 = "0.10"
+futures-util = "0.3"
+hmac = "0.12"
+sha1 = "0.10"
+aes-gcm = "0.10"
+base64 = "0.22"
+
+# 雪花 ID（yitter IdGenerator 的 Rust 版本）
+yit_id_generator = "1"
+
+# Password & auth
+argon2 = "0.5"
+rand = "0.8"
+jsonwebtoken = "9"
+
+# Validation
+validator = "0.18"
+
+# OpenAPI / Swagger (Swagger UI 从 CDN 加载，避免构建时网络下载)
+utoipa = { version = "5", features = ["axum_extras", "chrono", "uuid"] }
+
+# 定时任务（进程内 cron 调度; tokio-cron-scheduler 0.15 内部依赖 croner, 校验/next_run 统一用 croner）
+tokio-cron-scheduler = "0.15"
+croner = "3"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"

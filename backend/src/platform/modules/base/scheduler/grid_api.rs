@@ -1,0 +1,39 @@
+//! 定时任务列表的导出入口（只导出，任务定义由后端注册表维护，不支持导入）。
+
+use crate::platform::context::PlatformRequestContext;
+use crate::platform::modules::base::scheduler::models::scheduled_task;
+use crate::shared::db::AppState;
+use crate::shared::errors::AppResult;
+use crate::shared::grid::{ExportQuery, GridEntity};
+use crate::shared::query::DynamicFilterColumn;
+use crate::shared::response::AppQuery;
+use crate::shared::table_meta::TableMeta;
+use axum::extract::State;
+use axum::response::Response;
+use sea_orm::{ColumnTrait, Iterable, RelationTrait};
+
+#[axboot_api_macro::api_route(get, path = "/platform/scheduled-tasks/export", permission = "scheduler:read", summary = "导出定时任务 CSV",
+    params(("keyword" = Option<String>, Query, description = "关键字"), ("tz" = Option<String>, Query, description = "IANA 时区")),
+    responses((status = 200, description = "CSV 文件")), security(("auth_jwt" = [])), tag = "platform-grid")]
+pub async fn export_scheduled_tasks(
+    State(state): State<AppState>,
+    context: PlatformRequestContext,
+    AppQuery(query): AppQuery<ExportQuery>,
+) -> AppResult<Response> {
+    let _ = context;
+    crate::shared::grid::export_csv::<scheduled_task::Entity>(&state, None, None, None, &query).await
+}
+
+/// 编译期断言：实体满足公共层泛型约束。
+const _: fn() = || {
+    fn assert_bounds<E>()
+    where
+        E: GridEntity,
+        E::Model: TableMeta,
+        E::Column: DynamicFilterColumn + Copy + ColumnTrait,
+        E::Model: Send + Sync,
+        E::Relation: RelationTrait + Iterable,
+    {
+    }
+    assert_bounds::<scheduled_task::Entity>();
+};

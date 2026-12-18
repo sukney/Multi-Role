@@ -1,0 +1,12 @@
+{
+  "name": "platform-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --dir .. run dev",
+    "build": "pnpm --dir .. run build",
+    "preview": "pnpm --dir .. run preview",
+    "type-check": "pnpm --dir .. run typecheck"
+  }
+}
